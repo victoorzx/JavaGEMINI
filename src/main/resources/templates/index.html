@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Sugestor de Filmes com IA</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; background-color: #f0f2f5; }
+    h1 { text-align: center; color: #333; }
+
+    /* Estilo do Formulário */
+    .form-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 30px; display: flex; gap: 10px; }
+    input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+    button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    button:hover { background-color: #0056b3; }
+
+    /* Estilo do Histórico (Cards) */
+    .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; border-left: 5px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .card h3 { margin: 0 0 10px 0; color: #555; font-size: 1.1em; }
+    .card p { margin: 0; color: #333; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+<h1>🎬 Sugestor de Filmes (Java + Gemini)</h1>
+
+<div class="form-container">
+  <form action="/recomendar" method="post" style="width: 100%; display: flex; gap: 10px;">
+    <input type="text" name="genero" placeholder="Digite um gênero (ex: Comédia, Terror, Suspense)..." required>
+    <button type="submit">Pedir para a IA</button>
+  </form>
+</div>
+
+<h2 style="color: #666;">Histórico de Sugestões</h2>
+
+<div th:each="item : ${historico}" class="card">
+  <h3>Gênero: <span th:text="${item.genero}"></span></h3>
+  <p th:text="${item.respostaDaIA}"></p>
+</div>
+
+</body>
+</html>
